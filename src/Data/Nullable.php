@@ -1,13 +1,18 @@
 <?php
+declare(strict_types=1);
 
-$exports = [
-    'null' => null,
-    'notNull' => function ($x) {
-        return $x;
-    },
-    'nullable' => function ($a, $r, $f) {
-        return $a === null ? $r : $f($a);
-    },
-];
+#[\PhpursExport('null')]
+function nullValue(): mixed
+{
+    return null;
+}
 
-return $exports;
+function notNull(mixed $x): mixed
+{
+    return $x;
+}
+
+function nullable(mixed $a, mixed $r, callable $f): mixed
+{
+    return $a === null ? $r : $f($a);
+}
